@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- Project Beans -->
+
+	<bean id="project1"
+		class="com.capgemini.software_development_testing.java_advanced.framework.spring.core.entity.Project">
+
+		<constructor-arg value="1" />
+		<constructor-arg value="Flight Reservation" />
+		<constructor-arg value="Online booking system" />
+
+	</bean>
+
+	<bean id="project2"
+		class="com.capgemini.software_development_testing.java_advanced.framework.spring.core.entity.Project">
+
+		<constructor-arg value="2" />
+		<constructor-arg value="Bank Management" />
+		<constructor-arg value="Bank transaction system" />
+
+	</bean>
+
+	<bean id="project3"
+		class="com.capgemini.software_development_testing.java_advanced.framework.spring.core.entity.Project">
+
+		<constructor-arg value="3" />
+		<constructor-arg value="Library System" />
+		<constructor-arg value="Book management system" />
+
+	</bean>
+
+	<bean id="project4"
+		class="com.capgemini.software_development_testing.java_advanced.framework.spring.core.entity.Project">
+
+		<constructor-arg value="4" />
+		<constructor-arg value="Ecommerce App" />
+		<constructor-arg value="Online shopping platform" />
+
+	</bean>
+
+
+	<!-- Student Bean -->
+
+	<bean id="student"
+		class="com.capgemini.software_development_testing.java_advanced.framework.spring.core.entity.Student">
+
+		<property name="id" value="1" />
+		<property name="name" value="Aditya" />
+		<property name="email" value="aditya@gmail.com" />
+
+		<property name="projects">
+			<list>
+
+				<ref bean="project1" />
+				<ref bean="project2" />
+				<ref bean="project3" />
+				<ref bean="project4" />
+
+			</list>
+		</property>
+
+	</bean>
+
+</beans>

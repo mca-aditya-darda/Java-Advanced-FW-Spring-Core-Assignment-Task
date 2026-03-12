@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://www.springframework.org/schema/beans
+ http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+ <bean id="product1"
+  class="com.capgemini.software_development_testing.java_advanced.framework.spring.core.entity.Product">
+
+  <constructor-arg index="0" value="1"/>
+  <constructor-arg index="1" value="Apsara"/>
+  <constructor-arg index="2" value="Pen"/>
+  <constructor-arg index="3" value="29.99"/>
+
+ </bean>
+
+ <bean id="product2"
+  class="com.capgemini.software_development_testing.java_advanced.framework.spring.core.entity.Product">
+
+  <property name="id" value="2"/>
+  <property name="brand" value="Camlin"/>
+  <property name="name" value="Marker"/>
+  <property name="price" value="39.99"/>
+
+ </bean>
+
+ <bean id="project"
+  class="com.capgemini.software_development_testing.java_advanced.framework.spring.core.entity.Project">
+
+  <constructor-arg index="0" value="1"/>
+  <constructor-arg index="1" value="Flight Reservation System"/>
+  <constructor-arg index="2" value="Java AI Based Web App"/>
+
+ </bean>
+
+ <bean id="student"
+  class="com.capgemini.software_development_testing.java_advanced.framework.spring.core.entity.Student">
+
+  <property name="id" value="1"/>
+  <property name="name" value="Raja"/>
+  <property name="email" value="raja@gmail.com"/>
+  <property name="contactNumber" value="9876543210"/>
+  <property name="project" ref="project"/>
+
+ </bean>
+
+</beans>
