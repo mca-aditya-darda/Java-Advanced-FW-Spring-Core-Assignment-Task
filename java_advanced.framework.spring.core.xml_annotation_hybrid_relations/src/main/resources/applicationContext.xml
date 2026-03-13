@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+						http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+
+	<context:annotation-config />
+
+	<!-- LAPTOPS -->
+
+	<bean id="laptop1"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Laptop">
+		<constructor-arg value="1" />
+		<constructor-arg value="Dell" />
+	</bean>
+
+	<bean id="laptop2"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Laptop">
+		<constructor-arg value="2" />
+		<constructor-arg value="HP" />
+	</bean>
+
+	<!-- DEPARTMENT -->
+
+	<bean id="department"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Department">
+		<constructor-arg value="101" />
+		<constructor-arg value="Computer Science" />
+	</bean>
+
+	<!-- PROJECTS -->
+
+	<bean id="project1"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Project">
+		<constructor-arg value="201" />
+		<constructor-arg value="Banking System" />
+	</bean>
+
+	<bean id="project2"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Project">
+		<constructor-arg value="202" />
+		<constructor-arg value="Ecommerce System" />
+	</bean>
+
+	<bean id="project3"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Project">
+		<constructor-arg value="203" />
+		<constructor-arg value="Library System" />
+	</bean>
+
+	<!-- COURSES -->
+
+	<bean id="course1"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Course">
+		<constructor-arg value="301" />
+		<constructor-arg value="Java" />
+	</bean>
+
+	<bean id="course2"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Course">
+		<constructor-arg value="302" />
+		<constructor-arg value="Spring" />
+	</bean>
+
+	<bean id="course3"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Course">
+		<constructor-arg value="303" />
+		<constructor-arg value="Hibernate" />
+	</bean>
+
+	<!-- STUDENT 1 -->
+
+	<bean id="student1"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Student">
+
+		<property name="laptop" ref="laptop1" />
+		<property name="department" ref="department" />
+
+		<property name="projects">
+			<list>
+				<ref bean="project1" />
+				<ref bean="project2" />
+			</list>
+		</property>
+
+		<property name="courses">
+			<list>
+				<ref bean="course1" />
+				<ref bean="course2" />
+			</list>
+		</property>
+
+	</bean>
+
+	<!-- STUDENT 2 -->
+
+	<bean id="student2"
+		class="com.capgemini.java_advanced.framework.spring.corexml_annotation_hybrid_relations.entity.Student">
+
+		<property name="laptop" ref="laptop2" />
+		<property name="department" ref="department" />
+
+		<property name="projects">
+			<list>
+				<ref bean="project2" />
+				<ref bean="project3" />
+			</list>
+		</property>
+
+		<property name="courses">
+			<list>
+				<ref bean="course2" />
+				<ref bean="course3" />
+			</list>
+		</property>
+
+	</bean>
+
+</beans>
